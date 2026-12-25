@@ -203,9 +203,19 @@ The tests don't need a running MongoDB. The first run downloads a MongoDB binary
 
 ## Screenshots
 
-- TODO: Dashboard
-- TODO: Monitor details with breaking changes
-- TODO: Add monitor form
+All screenshots use the demo API.
+
+### Dashboard
+
+![Dashboard with status counts, search and four monitors: one with breaking drift, one with safe drift, one failed and one healthy](docs/screenshots/dashboard.png)
+
+### Monitor details
+
+![Monitor details with breaking and safe changes, check history and the baseline structure](docs/screenshots/monitor-details.png)
+
+### Add monitor
+
+![Add monitor form with an inline error under the API URL field](docs/screenshots/add-monitor.png)
 
 ## Known limitations
 
