@@ -179,10 +179,11 @@ If a check fails, the monitor's status becomes `error`. Its baseline and known c
 ## Tests
 
 ```bash
-cd server && npm test
+(cd server && npm test)
+(cd client && npm test)
 ```
 
-The tests don't need a running MongoDB. The first run downloads a MongoDB binary for the temporary test database, so it takes longer. The frontend has no automated tests.
+The server tests don't need a running MongoDB. The first run downloads a MongoDB binary for the temporary test database, so it takes longer. The client tests cover `format.js`; they mock `Date.now()` so they never depend on the clock.
 
 ## Demo
 
@@ -236,7 +237,7 @@ All screenshots use the demo API.
 **Operation**
 
 - **One server process:** the lock that prevents overlapping checks is in memory, so two processes could check the same monitor at once.
-- **History is never cleaned up:** a monitor on the default 5-minute interval adds about 288 checks a day.
+- **History is kept for 30 days:** a monitor on the default 5-minute interval adds about 288 checks a day; MongoDB deletes older ones automatically.
 - **Limits:** JSON nested more than 30 levels is recorded as an error, and only the first 1,000 changes of a check are stored, breaking ones first.
 - **DNS lookup time:** the 10-second timeout covers the request and response, but not the address check before it.
 
