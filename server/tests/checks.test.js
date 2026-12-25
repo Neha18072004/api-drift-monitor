@@ -226,7 +226,7 @@ test('history is paginated, newest first', async () => {
   const checks = Array.from({ length: 5 }, (_, i) => ({
     monitorId: id,
     result: 'healthy',
-    checkedAt: new Date(2026, 0, i + 1),
+    checkedAt: new Date(Date.now() - (5 - i) * 60_000), // recent, so the TTL index keeps them
     responseTimeMs: i + 1,
   }));
   await Check.create([...checks, { monitorId: MISSING_ID, result: 'healthy' }]);
