@@ -243,8 +243,28 @@ All screenshots use the demo API.
 
 ## AI development experience: Code0
 
-- **Task:** TODO
-- **What I asked:** TODO
-- **How it helped:** TODO
-- **What I verified:** TODO
-- **Outcome:** TODO
+The initial version of this project was built with Claude Code. I then used the [Code0 VS Code extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) for the three tasks below, and Claude Code to help review its output.
+
+### 1. Understanding the check flow
+
+- **Task:** Trace one feature through the whole stack.
+- **What I asked:** Trace what happens when a user clicks "Check now", from the React button to the database and back, naming each file and function in order.
+- **How it helped:** Code0 mapped the full path: the details page, the request helper, the Express route and controller, the check service, the API fetch, the schema comparison and the two database writes. It gave line numbers for the main steps.
+- **What was verified:** The files, functions and line numbers were compared with the source in a Claude Code review, and they matched. The review found one mistake: Code0 said `getResult` can return `error`, but `evaluate` returns that earlier, when nothing could be fetched.
+- **Outcome:** A correct map of the main workflow, with one correction. No code changed.
+
+### 2. Deleting old check history
+
+- **Task:** Check history grew forever, by about 288 checks a day for each monitor on the default interval.
+- **What I asked:** Delete checks older than 30 days with a MongoDB TTL index on `checkedAt`, keep the existing index, and add a test.
+- **How it helped:** Code0 added the index in `server/src/models/Check.js`, wrote tests for the expiry and the existing index, and updated this README.
+- **What was verified:** The diff was reviewed with Claude Code and the full server suite was run. The review found that an older test used dates more than 30 days in the past, so the new index could have deleted its data while it ran. That test now uses recent dates.
+- **Outcome:** MongoDB removes old checks automatically. All 130 server tests pass.
+
+### 3. Testing and fixing relative times
+
+- **Task:** The frontend had no automated tests.
+- **What I asked:** Add tests for `client/src/format.js` around each change of unit, with a mocked clock, and tell me about any bug before changing the code.
+- **How it helped:** Two of the eight tests failed and exposed a real rounding bug. A check from 59 minutes and 59 seconds ago was shown as "60 minutes ago", and one from just under a day ago as "24 hours ago". Code0 explained the cause and offered to fix the code or change the tests.
+- **What was verified:** I chose to fix the code, so the tests kept the correct behaviour. The cause is `Math.round(-59.98)` giving -60, while `Math.ceil` gives -59. I looked through the diff, and both test suites were run again after the fix.
+- **Outcome:** Times now round down correctly. All 8 client tests pass.
