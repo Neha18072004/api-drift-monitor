@@ -19,4 +19,7 @@ const checkSchema = new Schema(
 // Serves "the newest checks of one monitor", which is how history is read.
 checkSchema.index({ monitorId: 1, checkedAt: -1 });
 
+// MongoDB deletes a check 30 days after checkedAt; the TTL sweep runs about once a minute.
+checkSchema.index({ checkedAt: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 });
+
 export const Check = mongoose.model('Check', checkSchema);
